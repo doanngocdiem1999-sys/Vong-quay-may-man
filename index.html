@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mở Hộp May Mắn Năm Con Dê</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --tet-red-dark: #4a0408;
+      --tet-red: #8f0d14;
+      --tet-red-bright: #c81d25;
+      --tet-gold: #f6d365;
+      --tet-gold-deep: #d49b27;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(246, 211, 101, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(255, 138, 128, 0.14), transparent 42%),
+        linear-gradient(165deg, #3c0307 0%, #6d080e 45%, #380206 100%);
+      color: #fff8e7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Subtle festive lattice pattern */
+    .tet-pattern {
+      background-image: radial-gradient(rgba(246, 211, 101, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Gold shimmer border & text */
+    .gold-border {
+      border: 1.5px solid rgba(246, 211, 101, 0.55);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 248, 231, 0.35);
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #fff3c4 0%, #f6d365 45%, #d69b24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Box animations */
+    @keyframes boxShake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      15% { transform: translate3d(-7px, -2px, 0) rotate(-4deg); }
+      30% { transform: translate3d(7px, 2px, 0) rotate(4deg); }
+      45% { transform: translate3d(-6px, 1px, 0) rotate(-3deg); }
+      60% { transform: translate3d(6px, -1px, 0) rotate(3deg); }
+      75% { transform: translate3d(-4px, 0, 0) rotate(-2deg); }
+      90% { transform: translate3d(4px, 0, 0) rotate(2deg); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes lidPop {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-48px) rotate(-18deg); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75) translateY(16px); }
+      70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-shake {
+      animation: boxShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .box-lid-open {
+      animation: lidPop 0.45s ease-out forwards;
+    }
+
+    .modal-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sunburstSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      60%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+
+    @keyframes lanternFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1) rotate(-3deg); box-shadow: 0 0 0 0 rgba(246, 211, 101, 0.45); }
+      50% { transform: scale(1.05) rotate(-1deg); box-shadow: 0 0 22px 4px rgba(246, 211, 101, 0.25); }
+    }
+
+    @keyframes malletSwing {
+      0% { transform: translate(38px, -44px) rotate(36deg) scale(0.95); }
+      45% { transform: translate(-8px, 6px) rotate(-38deg) scale(1.08); }
+      70% { transform: translate(6px, -6px) rotate(-14deg) scale(1.02); }
+      100% { transform: translate(38px, -44px) rotate(36deg) scale(0.95); }
+    }
+
+    @keyframes stageMicroShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-8px, 4px, 0); }
+      40% { transform: translate3d(8px, -5px, 0); }
+      60% { transform: translate3d(-6px, -3px, 0); }
+      80% { transform: translate3d(5px, 3px, 0); }
+    }
+
+    @keyframes shockwaveExpand {
+      0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(2.35); opacity: 0; }
+    }
+
+    @keyframes sparkBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx, 45px), var(--dy, -45px)) scale(0.2); opacity: 0; }
+    }
+
+    .animate-mallet-swing {
+      animation: malletSwing 0.36s cubic-bezier(0.2, 0.95, 0.3, 1) both;
+    }
+
+    .animate-stage-shake {
+      animation: stageMicroShake 0.34s ease-out both;
+    }
+
+    .shockwave-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 150px;
+      height: 150px;
+      border-radius: 9999px;
+      border: 3px solid rgba(255, 226, 138, 0.9);
+      box-shadow: 0 0 28px rgba(246, 211, 101, 0.65);
+      pointer-events: none;
+      animation: shockwaveExpand 0.55s ease-out forwards;
+    }
+
+    .smash-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fff8dc 0%, #f6d365 65%, #d97706 100%);
+      pointer-events: none;
+      animation: sparkBurst 0.52s ease-out forwards;
+    }
+
+    .sunburst-rays {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 620px;
+      height: 620px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(246, 211, 101, 0.16) 0deg 10deg,
+        rgba(246, 211, 101, 0.01) 10deg 20deg
+      );
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: sunburstSpin 28s linear infinite;
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 68%);
+      mask-image: radial-gradient(circle, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 68%);
+    }
+
+    .lacquer-modal-card {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 226, 138, 0.24), transparent 55%),
+        linear-gradient(160deg, #9d0b14 0%, #5c050a 52%, #330205 100%);
+      border: 2px solid rgba(246, 211, 101, 0.85);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.72),
+        0 0 0 5px rgba(143, 13, 20, 0.72),
+        0 0 0 7px rgba(246, 211, 101, 0.35),
+        inset 0 1px 0 rgba(255, 248, 231, 0.55);
+    }
+
+    .voucher-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 248, 220, 0.32), transparent);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .lantern-float {
+      animation: lanternFloat 3.6s ease-in-out infinite;
+    }
+
+    .seal-pulse {
+      animation: sealPulse 2.4s ease-in-out infinite;
+    }
+
+    .gift-card {
+      background: linear-gradient(160deg, #b5121b 0%, #7d080f 65%, #550409 100%);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gift-card:hover:not(:disabled) {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(246, 211, 101, 0.32);
+    }
+
+    .gift-card:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .gift-card.is-selected {
+      transform: translateY(-8px) scale(1.03);
+      border-color: #ffe28a;
+      box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.55),
+        0 0 0 3px rgba(246, 211, 101, 0.45),
+        0 0 32px rgba(246, 211, 101, 0.45);
+    }
+
+    .gift-card.is-selected .box-lid {
+      transform: translateY(-8px) rotate(-2.5deg) translateZ(14px);
+    }
+
+    .gift-card .box-lid {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bespoke-box-stage {
+      perspective: 1100px;
+    }
+
+    .bespoke-ribbon-cross::before,
+    .bespoke-ribbon-cross::after {
+      content: '';
+      position: absolute;
+      background: linear-gradient(180deg, #fff3c4 0%, var(--ribbon-accent, #f6d365) 55%, #b57b12 100%);
+      box-shadow: 0 0 12px rgba(246, 211, 101, 0.25);
+    }
+
+    .bespoke-ribbon-cross::before {
+      width: 22px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .bespoke-ribbon-cross::after {
+      height: 18px;
+      width: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffe28a 0%, #e5ad33 55%, #b97c12 100%);
+      color: #3d0508;
+      box-shadow: 0 6px 0 #7b4e07, 0 12px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-gold:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #7b4e07, 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Confetti canvas overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="tet-pattern relative selection:bg-amber-300 selection:text-red-950">
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Toast / Message Box (replaces alert/confirm) -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-[70] hidden pointer-events-none">
+    <div class="px-5 py-3 rounded-2xl bg-red-950/95 border border-amber-300/70 text-amber-100 text-sm font-medium shadow-2xl flex items-center gap-2">
+      <span id="toastIcon">✨</span>
+      <span id="toastText">Thông báo</span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 relative z-10">
+    <!-- Top Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-2.5 bg-red-950/60 border border-amber-300/35 rounded-full px-3.5 py-1.5 text-xs sm:text-sm text-amber-200">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+        <span>Tết Ất Mùi • Năm Con Dê</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="soundToggleBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-amber-300/40 text-amber-100 text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
+          aria-label="Bật hoặc tắt âm thanh"
+        >
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Tiếng: Bật</span>
+        </button>
+
+        <button
+          id="panelToggleBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl btn-gold text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"
+        >
+          <span>⚙️</span>
+          <span>Cài đặt tỷ lệ &amp; Lịch sử</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section with Golden Goat SVG & Blossoms -->
+    <section class="rounded-3xl gold-border bg-gradient-to-b from-red-900/65 to-red-950/80 p-5 sm:p-8 mb-7 relative overflow-hidden">
+      <!-- Decorative Mai/Dao SVG top-left -->
+      <svg class="hidden sm:block absolute -top-3 -left-3 w-28 h-28 opacity-80 pointer-events-none" viewBox="0 0 120 120" fill="none">
+        <path d="M8 8 Q48 35 76 82" stroke="#f6d365" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="38" cy="28" r="10" fill="#fb7185"/>
+        <circle cx="38" cy="28" r="3.5" fill="#fde047"/>
+        <circle cx="62" cy="54" r="9" fill="#fda4af"/>
+        <circle cx="62" cy="54" r="3" fill="#fde047"/>
+      </svg>
+      <!-- Decorative Mai SVG top-right -->
+      <svg class="hidden sm:block absolute -top-3 -right-3 w-28 h-28 opacity-80 pointer-events-none" viewBox="0 0 120 120" fill="none">
+        <path d="M112 8 Q72 35 44 82" stroke="#f6d365" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="82" cy="28" r="10" fill="#facc15"/>
+        <circle cx="82" cy="28" r="3.5" fill="#dc2626"/>
+        <circle cx="58" cy="54" r="9" fill="#fde047"/>
+        <circle cx="58" cy="54" r="3" fill="#dc2626"/>
+      </svg>
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left max-w-xl">
+          <p class="text-amber-300/90 text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold mb-2">
+            Mini-game Khai Xuân Rực Rỡ
+          </p>
+          <h1 class="font-display text-3xl sm:text-5xl font-black gold-text leading-tight mb-3">
+            Mở Hộp May Mắn Năm Con Dê
+          </h1>
+          <p class="text-amber-100/85 text-sm sm:text-base leading-relaxed">
+            Chọn một hộp quà vàng son để rước lộc đầu năm. Phần thưởng gồm bao lì xì truyền thống và ưu đãi đặc biệt — giải hiếm được giới hạn khéo léo!
+          </p>
+        </div>
+
+        <!-- Cute Golden Goat SVG -->
+        <div class="animate-float shrink-0">
+          <svg class="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-[0_12px_24px_rgba(246,211,101,0.35)]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="84" fill="url(#goatAura)" opacity="0.28"/>
+            <!-- Horns -->
+            <path d="M74 68 C52 44, 62 24, 80 34 C90 40, 88 56, 84 66" stroke="#fff3c4" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M126 68 C148 44, 138 24, 120 34 C110 40, 112 56, 116 66" stroke="#fff3c4" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <!-- Ears -->
+            <ellipse cx="52" cy="84" rx="16" ry="9" transform="rotate(-18 52 84)" fill="#e5ad33" stroke="#fff3c4" stroke-width="2.5"/>
+            <ellipse cx="148" cy="84" rx="16" ry="9" transform="rotate(18 148 84)" fill="#e5ad33" stroke="#fff3c4" stroke-width="2.5"/>
+            <!-- Body -->
+            <rect x="54" y="106" width="92" height="58" rx="29" fill="url(#goatGold)" stroke="#fff3c4" stroke-width="3"/>
+            <!-- Red scarf -->
+            <path d="M72 108 Q100 124 128 108 L124 122 Q100 135 76 122 Z" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+            <path d="M114 122 L122 146 L132 142 L124 119 Z" fill="#dc2626" stroke="#fde047" stroke-width="1.5"/>
+            <!-- Head -->
+            <rect x="62" y="56" width="76" height="62" rx="30" fill="url(#goatGold)" stroke="#fff3c4" stroke-width="3"/>
+            <!-- Forehead tuft -->
+            <path d="M92 56 Q100 40 108 56 Q100 64 92 56 Z" fill="#ffe28a"/>
+            <!-- Eyes -->
+            <circle cx="84" cy="84" r="6.5" fill="#3b0508"/>
+            <circle cx="82" cy="82" r="2.2" fill="#ffffff"/>
+            <circle cx="116" cy="84" r="6.5" fill="#3b0508"/>
+            <circle cx="114" cy="82" r="2.2" fill="#ffffff"/>
+            <!-- Blush -->
+            <ellipse cx="73" cy="95" rx="7" ry="4.5" fill="#fb7185" opacity="0.65"/>
+            <ellipse cx="127" cy="95" rx="7" ry="4.5" fill="#fb7185" opacity="0.65"/>
+            <!-- Smile & nose -->
+            <path d="M94 98 Q100 105 106 98" stroke="#3b0508" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Little beard -->
+            <path d="M93 116 L100 134 L107 116 Z" fill="#ffe28a" stroke="#e5ad33" stroke-width="1.5"/>
+            <!-- Mini lucky coin -->
+            <circle cx="100" cy="154" r="13" fill="#facc15" stroke="#fef08a" stroke-width="2.5"/>
+            <rect x="96" y="150" width="8" height="8" rx="1.5" fill="#991b1b"/>
+            <defs>
+              <linearGradient id="goatGold" x1="60" y1="50" x2="145" y2="165" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff0b3"/>
+                <stop offset="50%" stop-color="#f3be3b"/>
+                <stop offset="100%" stop-color="#c48114"/>
+              </linearGradient>
+              <radialGradient id="goatAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Prize Legend Pills -->
+      <div class="mt-6 pt-5 border-t border-amber-300/25 flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs sm:text-sm">
+        <span class="px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/70 text-amber-100 font-semibold">
+          🏮 3 bao lì xì (Phổ biến)
+        </span>
+        <span class="px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/70 text-amber-100 font-semibold">
+          🧧 5 bao lì xì (Phổ biến)
+        </span>
+        <span class="px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/70 text-amber-100 font-semibold">
+          🎐 10 bao lì xì (Phổ biến)
+        </span>
+        <span class="px-3 py-1.5 rounded-full bg-red-950/80 border border-amber-200/40 text-amber-200/90">
+          🌸 Chúc mừng may mắn lần sau
+        </span>
+        <span class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-300/60 text-amber-200 font-medium">
+          👑 15 bao lì xì (Hạn chế)
+        </span>
+        <span class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-300/60 text-amber-200 font-medium">
+          💎 Giảm 3.000đ (Hạn chế)
+        </span>
+      </div>
+    </section>
+      <!-- Interactive Redeemable Voucher / Blessing Card -->
+      <div class="voucher-shimmer relative z-10 rounded-2xl border border-amber-300/75 bg-gradient-to-br from-red-950/95 via-red-900/90 to-red-950/95 p-4 sm:p-5 mb-4 text-left overflow-hidden shadow-inner">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-dashed border-amber-300/45">
+          <div>
+            <div id="voucherHeaderLabel" class="text-[10px] uppercase tracking-[0.2em] text-amber-300/80 font-bold">Phiếu Nhận Lộc Xuân</div>
+            <div id="rewardTitle" class="text-lg sm:text-xl font-extrabold text-amber-100 mt-0.5">10 bao lì xì truyền thống</div>
+          </div>
+          <span id="rewardBoxBadge" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold shrink-0">
+            Hộp #1
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs mb-3.5">
+          <div class="rounded-xl bg-red-950/75 border border-amber-300/20 px-3 py-2">
+            <div class="text-amber-300/70 text-[10px] uppercase">Khách hàng</div>
+            <div id="voucherCustomerName" class="font-bold text-amber-100 truncate">—</div>
+          </div>
+          <div class="rounded-xl bg-red-950/75 border border-amber-300/20 px-3 py-2">
+            <div class="text-amber-300/70 text-[10px] uppercase">Thời gian</div>
+            <div id="voucherTimestamp" class="font-semibold text-amber-100 truncate">—</div>
+          </div>
+        </div>
+
+        <div id="voucherCodeRow" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl bg-black/35 border border-amber-300/45 px-3.5 py-2.5">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-amber-300/75">Mã đổi quà thiết bị</div>
+            <div id="voucherCodeText" class="font-mono text-sm sm:text-base font-extrabold text-amber-300 tracking-wider">DE2026-0000</div>
+          </div>
+          <button
+            id="copyVoucherBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/70 text-amber-100 text-xs font-bold transition cursor-pointer shrink-0"
+          >
+            📋 Sao chép mã
+          </button>
+        </div>
+
+        <div id="blessingNoteBox" class="hidden rounded-xl bg-amber-400/10 border border-amber-300/35 px-3.5 py-2.5 text-xs text-amber-100/90 leading-relaxed">
+          🏮 Lượt này chưa có mã đổi quà. Chúc Quý khách năm con Dê sức khỏe dồi dào, tài lộc hanh thông và hẹn gặp lại ở chương trình tiếp theo!
+        </div>
+      </div>
+    </section>
+
+    <!-- Device Already Played Lock Banner -->
+    <section id="deviceLockedBanner" class="hidden rounded-3xl border-2 border-amber-300/80 bg-gradient-to-r from-red-950 via-red-900 to-red-950 p-5 sm:p-7 mb-6 shadow-2xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-xs font-bold">
+            <span>🔒</span>
+            <span>Thiết bị đã sử dụng lượt mở hộp (1/1)</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-black gold-text">
+            Cảm ơn <span id="lockedCustomerName">Quý khách</span> đã tham gia!
+          </h2>
+          <p class="text-sm text-amber-100/90">
+            Phần thưởng đã nhận: <strong id="lockedPrizeText" class="text-amber-300"></strong>
+            <span id="lockedCodeBadge" class="hidden ml-2 px-2 py-0.5 rounded-md bg-black/40 border border-amber-300/50 font-mono text-xs text-amber-200"></span>
+            • Thời gian: <span id="lockedTimeText" class="text-amber-200/80"></span>
+          </p>
+          <p class="text-xs text-amber-200/65">
+            Lưu ý: Khóa thiết bị lưu trên trình duyệt (localStorage + cookie). Mở tab ẩn danh hoặc thiết bị khác vẫn có thể bỏ qua khóa trình duyệt.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <button
+            id="staffUnlockBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-red-950/90 hover:bg-red-800 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            🔓 Nhân viên mở khóa thiết bị
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Settings & History Panel -->
+    <section id="settingsPanel" class="hidden rounded-3xl gold-border bg-red-950/90 backdrop-blur-md p-5 sm:p-6 mb-7">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold gold-text">Cài Đặt Tỷ Lệ, Giới Hạn &amp; Lịch Sử</h2>
+          <p class="text-xs sm:text-sm text-amber-200/75">Hạn chế trúng 10 bao, 15 bao và Giảm 3.000đ bằng trọng số + giới hạn lượt trúng tối đa.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="adminResetDeviceBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/50 text-xs sm:text-sm font-semibold text-amber-200 cursor-pointer">
+            🔓 Mở khóa thiết bị này
+          </button>
+          <button id="resetRatesBtn" type="button" class="px-3 py-2 rounded-xl bg-red-900/80 hover:bg-red-800 border border-amber-300/40 text-xs sm:text-sm font-semibold text-amber-100 cursor-pointer">
+            Khôi phục mặc định
+          </button>
+          <button id="exportHistoryBtn" type="button" class="px-3 py-2 rounded-xl bg-red-900/80 hover:bg-red-800 border border-amber-300/40 text-xs sm:text-sm font-semibold text-amber-100 cursor-pointer">
+            Xuất CSV
+          </button>
+          <button id="clearHistoryBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-950 hover:bg-rose-900 border border-rose-400/50 text-xs sm:text-sm font-semibold text-rose-200 cursor-pointer">
+            Xóa lịch sử
+          </button>
+        </div>
+      </div>
+
+      <!-- Weight & Cap Controls -->
+      <div id="prizeConfigList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5"></div>
+
+      <!-- Stats Overview -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+        <div class="rounded-2xl bg-red-900/50 border border-amber-300/25 p-3">
+          <div class="text-xs text-amber-200/75">Tổng lượt mở</div>
+          <div id="statTotalOpens" class="text-2xl font-extrabold text-amber-300">0</div>
+        </div>
+        <div class="rounded-2xl bg-red-900/50 border border-amber-300/25 p-3">
+          <div class="text-xs text-amber-200/75">Trúng 10 bao</div>
+          <div id="statRare10" class="text-xl font-extrabold text-amber-300">0</div>
+        </div>
+        <div class="rounded-2xl bg-red-900/50 border border-amber-300/25 p-3">
+          <div class="text-xs text-amber-200/75">Trúng 15 bao</div>
+          <div id="statRare15" class="text-xl font-extrabold text-amber-300">0</div>
+        </div>
+        <div class="rounded-2xl bg-red-900/50 border border-amber-300/25 p-3">
+          <div class="text-xs text-amber-200/75">Giảm 3.000đ</div>
+          <div id="statRare3k" class="text-xl font-extrabold text-amber-300">0</div>
+        </div>
+        <div class="rounded-2xl bg-red-900/50 border border-amber-300/25 p-3">
+          <div class="text-xs text-amber-200/75">Tổng trọng số</div>
+          <div id="statWeightSum" class="text-2xl font-extrabold text-emerald-300">100%</div>
+        </div>
+      </div>
+
+      <!-- History Table -->
+      <div class="rounded-2xl border border-amber-300/25 overflow-hidden bg-red-950/60">
+        <div class="max-h-60 overflow-y-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-red-900/80 text-amber-200 sticky top-0">
+              <tr>
+                <th class="py-2.5 px-3.5">#</th>
+                <th class="py-2.5 px-3.5">Khách hàng</th>
+                <th class="py-2.5 px-3.5">Hộp</th>
+                <th class="py-2.5 px-3.5">Phần thưởng</th>
+                <th class="py-2.5 px-3.5">Mã</th>
+                <th class="py-2.5 px-3.5">Thời gian</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody" class="divide-y divide-amber-300/15 text-amber-50">
+              <tr>
+                <td colspan="6" class="py-6 text-center text-amber-200/60">Chưa có lượt mở hộp nào.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1: Customer Name Gate -->
+    <section id="customerGateCard" class="rounded-3xl gold-border bg-red-950/75 p-4 sm:p-5 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span id="step1Pill" class="px-3 py-1 rounded-full bg-amber-300 text-red-950">Bước 1: Nhập tên</span>
+          <span id="step2Pill" class="px-3 py-1 rounded-full bg-red-900/80 border border-amber-300/35 text-amber-200/80">Bước 2: Chọn 1 hộp quà</span>
+          <span id="step3Pill" class="px-3 py-1 rounded-full bg-red-900/80 border border-amber-300/35 text-amber-200/80">Bước 3: Đập hộp nhận lộc</span>
+        </div>
+        <div id="customerGreetingBadge" class="hidden text-xs sm:text-sm text-amber-200 font-semibold">
+          Xin chào, <span id="customerGreetingName" class="text-amber-300 font-extrabold"></span>!
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input
+          id="customerNameInput"
+          type="text"
+          maxlength="60"
+          placeholder="Nhập họ tên khách hàng (bắt buộc trước khi mở hộp)..."
+          class="flex-1 rounded-xl bg-red-900/65 border border-amber-300/45 px-4 py-2.5 text-sm text-amber-50 placeholder:text-amber-200/45 focus:outline-none focus:border-amber-300"
+        />
+        <button
+          id="saveCustomerBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl btn-gold text-sm font-bold shrink-0 cursor-pointer"
+        >
+          Xác nhận tên
+        </button>
+      </div>
+      <p id="customerNameError" class="hidden text-xs text-rose-300 mt-2">
+        Vui lòng nhập tên khách hàng trước khi chọn và mở hộp quà.
+      </p>
+    </section>
+
+    <!-- Gift Boxes Grid (Centerpiece: Chọn hộp quà mở) -->
+    <main class="rounded-3xl gold-border bg-gradient-to-b from-red-900/45 to-red-950/80 p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-amber-300 text-xl">🎁</span>
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-amber-100 leading-tight">Làm từng hộp để chọn</h2>
+            <p class="text-xs text-amber-200/75">Mỗi hộp mang một sắc ruy-băng, ấn triện &amp; mã thủ công riêng — chạm để chọn, bấm lần nữa để mở</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-red-950/85 border border-amber-300/40 p-0.5 text-xs font-bold">
+            <button
+              id="layoutGridBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-amber-300 text-red-950 cursor-pointer transition"
+            >
+              🗂️ Lưới hộp
+            </button>
+            <button
+              id="layoutSpotlightBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-red-900/70 cursor-pointer transition"
+            >
+               Spotlight từng hộp
+            </button>
+          </div>
+          <button
+            id="randomPickBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/55 text-xs sm:text-sm font-bold text-amber-200 cursor-pointer"
+          >
+            🎲 Bốc ngẫu nhiên
+          </button>
+          <button
+            id="boxCountBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-red-950/75 hover:bg-red-900 border border-amber-300/40 text-xs sm:text-sm font-semibold text-amber-100 cursor-pointer"
+          >
+            Số hộp: <span id="boxCountLabel">9</span>
+          </button>
+          <button
+            id="replayBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl btn-gold text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            🔄 Làm mới hộp
+          </button>
+        </div>
+      </div>
+
+      <!-- Selection Preview Bar & Per-Box Action Controls -->
+      <div id="selectionPreviewBar" class="rounded-2xl bg-red-950/85 border border-amber-300/45 px-4 py-3 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-100">
+          <span id="selectionCraftBadge" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-extrabold shrink-0">
+            #01
+          </span>
+          <span id="selectionPreviewText">Chưa chọn hộp nào — hãy chạm vào một hộp quà thủ công bên dưới.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            id="changeBoxBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-red-900/80 hover:bg-red-800 border border-amber-300/45 text-amber-100 text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ↔️ Đổi hộp khác
+          </button>
+          <button
+            id="confirmOpenSelectedBtn"
+            type="button"
+            disabled
+            class="px-5 py-2.5 rounded-xl btn-gold text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+          >
+            🔨 Vào bàn đập hộp
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Unboxing / Smash-to-Open Arena -->
+      <section id="smashArena" class="rounded-3xl border-2 border-amber-300/65 bg-gradient-to-b from-red-950/95 via-red-900/75 to-red-950/95 p-4 sm:p-6 mb-5 relative overflow-hidden shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/55 text-amber-200 text-xs font-extrabold">
+              <span>🔨</span>
+              <span>SÂN ĐẬP HỘP MAY MẮN</span>
+            </div>
+            <h3 id="smashArenaTitle" class="font-display text-xl sm:text-2xl font-black gold-text mt-1.5">
+              Chọn 1 hộp để vung búa vàng
+            </h3>
+            <p id="smashCallout" class="text-xs sm:text-sm text-amber-100/85 mt-0.5">
+              Hỗ trợ chạm/nhấn búa, lắc nhẹ hoặc phím <kbd class="px-1.5 py-0.5 rounded bg-black/45 border border-amber-300/40 font-mono text-amber-200">Space</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-black/45 border border-amber-300/40 font-mono text-amber-200">Enter</kbd>.
+            </p>
+          </div>
+
+          <div class="inline-flex rounded-xl bg-black/40 border border-amber-300/45 p-1 text-xs font-bold self-start md:self-auto">
+            <button
+              id="modeThreeHitsBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-lg bg-amber-300 text-red-950 cursor-pointer transition"
+            >
+              💥 Đập 3 nhát
+            </button>
+            <button
+              id="modeInstantBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-lg text-amber-100 hover:bg-red-900/70 cursor-pointer transition"
+            >
+              ⚡ Đập tức thì
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Smashable Box Visual -->
+          <div id="smashStageBox" class="lg:col-span-6 relative rounded-2xl border border-amber-300/40 bg-black/30 p-5 sm:p-6 flex flex-col items-center justify-center min-h-[265px] overflow-hidden">
+            <div id="smashEffectsLayer" class="absolute inset-0 pointer-events-none z-30"></div>
+
+            <!-- Animated Golden Mallet SVG -->
+            <div id="goldenMallet" class="absolute top-2 right-6 sm:right-12 z-30 pointer-events-none origin-bottom-left transition-opacity" style="transform: translate(38px, -44px) rotate(36deg);">
+              <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]" viewBox="0 0 120 120" fill="none">
+                <rect x="54" y="42" width="14" height="66" rx="7" transform="rotate(-24 61 75)" fill="url(#malletWood)" stroke="#fef08a" stroke-width="2"/>
+                <rect x="22" y="18" width="68" height="34" rx="12" transform="rotate(-24 56 35)" fill="url(#malletGold)" stroke="#fff8dc" stroke-width="3"/>
+                <circle cx="44" cy="39" r="5" fill="#991b1b"/>
+                <circle cx="68" cy="29" r="5" fill="#991b1b"/>
+                <defs>
+                  <linearGradient id="malletGold" x1="22" y1="18" x2="90" y2="52" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fff3c4"/>
+                    <stop offset="50%" stop-color="#f6d365"/>
+                    <stop offset="100%" stop-color="#b45309"/>
+                  </linearGradient>
+                  <linearGradient id="malletWood" x1="54" y1="42" x2="68" y2="108" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#dc2626"/>
+                    <stop offset="100%" stop-color="#450a0a"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- Target Box with Progressive Crack SVG Overlay -->
+            <button
+              id="smashTargetBtn"
+              type="button"
+              class="bespoke-box-stage relative z-10 w-48 sm:w-56 rounded-3xl border-2 border-amber-300/80 p-4 flex flex-col items-center justify-center cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-300/50 transition"
+              style="background: linear-gradient(160deg, #b91c1c 0%, #5c060b 100%);"
+              aria-label="Đập hộp quà đang chọn"
+            >
+              <div id="smashLid" class="box-lid w-36 sm:w-40 h-7 rounded-xl border-2 border-amber-100/90 shadow-lg flex items-center justify-center -mb-1.5 relative z-10" style="background: linear-gradient(90deg, #ffe28a, #f6d365, #d97706);">
+                <span id="smashBoxBadge" class="px-2.5 py-0.5 rounded-full bg-red-950/90 text-amber-200 text-[11px] font-extrabold border border-amber-300/50">
+                  CHƯA CHỌN
+                </span>
+              </div>
+
+              <div class="bespoke-ribbon-cross w-32 sm:w-36 h-24 sm:h-28 rounded-2xl border-2 border-amber-300/85 flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(160deg, #991b1b, #450a0a);">
+                <div id="smashCenterGlyph" class="relative z-10 w-12 h-12 rounded-full bg-red-950/95 border-2 border-amber-300 flex items-center justify-center text-2xl text-amber-200 shadow-lg">
+                  🐐
+                </div>
+
+                <!-- Progressive Crack Overlay -->
+                <svg id="crackOverlaySvg" class="absolute inset-0 w-full h-full pointer-events-none z-20" viewBox="0 0 160 120" fill="none">
+                  <!-- Hit 1: Hairline gold fissures -->
+                  <path id="crackTier1" class="opacity-0 transition-opacity duration-200" d="M80 8 L72 34 L86 52 L76 64" stroke="#fff3c4" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Hit 2: Glowing lacquer fractures -->
+                  <path id="crackTier2" class="opacity-0 transition-opacity duration-200" d="M14 26 L46 44 L66 56 M146 32 L114 52 L94 62 M80 112 L78 82 L94 66" stroke="#fde047" stroke-width="3.2" stroke-linecap="round" filter="drop-shadow(0 0 6px rgba(254,240,138,0.95))"/>
+                  <!-- Hit 3: Shatter lines -->
+                  <path id="crackTier3" class="opacity-0 transition-opacity duration-200" d="M6 92 L48 72 L70 64 M154 94 L112 74 L88 64 M34 4 L64 36 M126 6 L96 38" stroke="#ffffff" stroke-width="3.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span id="smashHintText" class="mt-3 text-xs font-bold text-amber-100">Chạm vào hộp hoặc bấm nút đập</span>
+            </button>
+          </div>
+
+          <!-- Meter, Charge & Action Dock -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="rounded-2xl bg-red-950/80 border border-amber-300/35 p-4">
+              <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+                <span class="font-bold text-amber-200">Lực đập &amp; Độ nứt hộp</span>
+                <span id="hitMeterLabel" class="font-mono font-extrabold text-amber-300">0 / 3 nhát</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full bg-black/50 border border-amber-300/35 overflow-hidden">
+                <div id="hitChargeBar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-rose-400 transition-all duration-300"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 mt-3 text-[11px] text-center">
+                <div id="hitPip1" class="py-1.5 rounded-xl bg-red-900/50 border border-amber-300/25 text-amber-200/75 font-bold">1. Rạn nứt!</div>
+                <div id="hitPip2" class="py-1.5 rounded-xl bg-red-900/50 border border-amber-300/25 text-amber-200/75 font-bold">2. Sắp vỡ rồi!</div>
+                <div id="hitPip3" class="py-1.5 rounded-xl bg-red-900/50 border border-amber-300/25 text-amber-200/75 font-bold">3. Bùng nổ lộc dê!</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button
+                id="smashHitBtn"
+                type="button"
+                disabled
+                class="flex-1 px-6 py-3.5 rounded-2xl btn-gold text-sm sm:text-base font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              >
+                <span>🔨</span>
+                <span id="smashHitBtnLabel">Đập hộp (0/3)</span>
+              </button>
+              <button
+                id="tiltShakeBtn"
+                type="button"
+                disabled
+                class="px-4 py-3.5 rounded-2xl bg-red-900/85 hover:bg-red-800 border border-amber-300/50 text-amber-100 text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              >
+                📳 Lắc dồn lực
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spotlight Carousel Stage (Shown when 'Spotlight từng hộp' is active) -->
+      <div id="spotlightStage" class="hidden mb-4">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <button
+            id="prevSpotlightBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-red-950/85 hover:bg-red-900 border border-amber-300/50 text-amber-100 text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ← Hộp trước
+          </button>
+          <div id="spotlightDots" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
+          <button
+            id="nextSpotlightBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-red-950/85 hover:bg-red-900 border border-amber-300/50 text-amber-100 text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            Hộp tiếp →
+          </button>
+        </div>
+        <div id="spotlightCardHost" class="max-w-md mx-auto"></div>
+      </div>
+
+      <div id="boxesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+    </main>
+  </div>
+
+  <!-- Reward Modal -->
+  <div id="rewardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="sunburst-rays"></div>
+    <div class="modal-pop lacquer-modal-card w-full max-w-lg rounded-[28px] p-5 sm:p-7 text-center relative overflow-hidden my-auto">
+      <!-- Animated Golden Corner Filigree -->
+      <svg class="absolute top-2.5 left-2.5 w-10 h-10 text-amber-300/80 pointer-events-none" viewBox="0 0 40 40" fill="none">
+        <path d="M4 26 V10 Q4 4 10 4 H26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="11" cy="11" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-10 h-10 text-amber-300/80 pointer-events-none rotate-90" viewBox="0 0 40 40" fill="none">
+        <path d="M4 26 V10 Q4 4 10 4 H26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="11" cy="11" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="absolute bottom-2.5 left-2.5 w-10 h-10 text-amber-300/80 pointer-events-none -rotate-90" viewBox="0 0 40 40" fill="none">
+        <path d="M4 26 V10 Q4 4 10 4 H26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="11" cy="11" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="absolute bottom-2.5 right-2.5 w-10 h-10 text-amber-300/80 pointer-events-none rotate-180" viewBox="0 0 40 40" fill="none">
+        <path d="M4 26 V10 Q4 4 10 4 H26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="11" cy="11" r="2.5" fill="currentColor"/>
+      </svg>
+
+      <!-- Floating Lantern Sparks -->
+      <div class="lantern-float absolute top-4 left-12 text-lg opacity-85 pointer-events-none">🏮</div>
+      <div class="lantern-float absolute top-5 right-12 text-lg opacity-85 pointer-events-none" style="animation-delay: 1.2s;">✨</div>
+
+      <!-- Tier Stamp & Subtle Goat Emblem -->
+      <div class="flex items-center justify-center gap-2 mb-3 relative z-10">
+        <span id="rewardTierStamp" class="seal-pulse inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-300 text-red-950 text-xs font-extrabold uppercase tracking-wider">
+          <span>🏮</span>
+          <span>Phổ Biến Nhất</span>
+        </span>
+      </div>
+
+      <div class="flex items-center justify-center gap-3 mb-2 relative z-10">
+        <svg class="w-10 h-10 text-amber-300/90 shrink-0" viewBox="0 0 64 64" fill="none">
+          <path d="M21 22 C13 13, 18 6, 25 10 C29 12, 28 18, 26 22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M43 22 C51 13, 46 6, 39 10 C35 12, 36 18, 38 22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <rect x="19" y="19" width="26" height="22" rx="11" fill="rgba(246,211,101,0.2)" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="27" cy="29" r="2.2" fill="currentColor"/>
+          <circle cx="37" cy="29" r="2.2" fill="currentColor"/>
+          <path d="M29 35 Q32 38 35 35" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div id="rewardBadgeIcon" class="text-6xl drop-shadow-[0_8px_18px_rgba(246,211,101,0.45)]">🏮</div>
+      </div>
+
+      <h3 class="font-display text-2xl sm:text-3xl font-black gold-text mb-1 relative z-10">
+        Chúc Mừng <span id="rewardCustomerName">Bạn</span>!
+      </h3>
+      <p id="rewardSubtitle" class="text-xs sm:text-sm text-amber-100/85 mb-4 relative z-10">
+        Chúc năm mới an khang thịnh vượng, vạn sự như ý!
+      </p>
+
+      <!-- Interactive Redeemable Voucher Card -->
+      <div class="voucher-shimmer relative z-10 rounded-2xl border border-amber-300/75 bg-gradient-to-br from-red-950/95 via-red-900/90 to-red-950/95 p-4 sm:p-5 mb-4 text-left overflow-hidden shadow-inner">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-dashed border-amber-300/45">
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.2em] text-amber-300/80 font-bold">Phiếu Nhận Lộc Xuân</div>
+            <div id="rewardTitle" class="text-lg sm:text-xl font-extrabold text-amber-100 mt-0.5">10 bao lì xì truyền thống</div>
+          </div>
+          <span id="rewardBoxBadge" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold shrink-0">
+            Hộp #1
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs mb-3.5">
+          <div class="rounded-xl bg-red-950/75 border border-amber-300/20 px-3 py-2">
+            <div class="text-amber-300/70 text-[10px] uppercase">Khách hàng</div>
+            <div id="voucherCustomerName" class="font-bold text-amber-100 truncate">—</div>
+          </div>
+          <div class="rounded-xl bg-red-950/75 border border-amber-300/20 px-3 py-2">
+            <div class="text-amber-300/70 text-[10px] uppercase">Thời gian</div>
+            <div id="voucherTimestamp" class="font-semibold text-amber-100 truncate">—</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl bg-black/35 border border-amber-300/45 px-3.5 py-2.5">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-amber-300/75">Mã đổi quà thiết bị</div>
+            <div id="voucherCodeText" class="font-mono text-sm sm:text-base font-extrabold text-amber-300 tracking-wider">DE2026-0000</div>
+          </div>
+          <button
+            id="copyVoucherBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/70 text-amber-100 text-xs font-bold transition cursor-pointer shrink-0"
+          >
+            📋 Sao chép mã
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 text-[11px] sm:text-xs text-emerald-200/95 bg-emerald-950/55 border border-emerald-400/35 rounded-xl px-3 py-2 mb-5 relative z-10">
+        <span>✅</span>
+        <span>Đã lưu vào lịch sử (Khóa 1 lượt/thiết bị)</span>
+      </div>
+
+      <div class="flex justify-center relative z-10">
+        <button id="closeModalBtn" type="button" class="w-full sm:w-auto px-8 py-3 rounded-xl btn-gold font-bold text-sm cursor-pointer">
+          Hoàn tất &amp; Lưu lượt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff PIN Unlock Modal -->
+  <div id="unlockModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-sm rounded-3xl gold-border bg-red-950 p-6 text-center">
+      <div class="text-4xl mb-2">🔐</div>
+      <h3 class="font-display text-xl font-bold gold-text mb-1">Nhân Viên Mở Khóa Thiết Bị</h3>
+      <p class="text-xs text-amber-200/75 mb-4">Nhập mã PIN nhân viên (mặc định: <span class="font-mono text-amber-300">2026</span>) để cho phép thiết bị này mở hộp lại.</p>
+      <input
+        id="staffPinInput"
+        type="password"
+        maxlength="12"
+        placeholder="Nhập mã PIN"
+        class="w-full rounded-xl bg-red-900/70 border border-amber-300/50 px-4 py-2.5 text-center text-amber-50 font-mono tracking-widest mb-2 focus:outline-none focus:border-amber-300"
+      />
+      <p id="staffPinError" class="hidden text-xs text-rose-300 mb-3">Mã PIN không đúng. Vui lòng thử lại.</p>
+      <div class="flex gap-2.5 justify-center mt-3">
+        <button id="cancelUnlockBtn" type="button" class="px-4 py-2.5 rounded-xl bg-red-900/80 border border-amber-300/35 text-amber-100 text-xs sm:text-sm font-semibold cursor-pointer">
+          Hủy
+        </button>
+        <button id="confirmUnlockBtn" type="button" class="px-4 py-2.5 rounded-xl btn-gold text-xs sm:text-sm font-bold cursor-pointer">
+          Mở khóa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & STORAGE KEYS
+    // =========================================================================
+    const STORAGE_KEYS = {
+      CONFIG: 'tet_goat_box_config_v3',
+      HISTORY: 'tet_goat_box_history_v3',
+      SOUND: 'tet_goat_box_sound_v1',
+      BOX_COUNT: 'tet_goat_box_count_v1',
+      DEVICE_LOCK: 'tet_goat_device_lock_v1',
+      CUSTOMER_NAME: 'tet_goat_customer_name_v1',
+    };
+    const DEVICE_LOCK_COOKIE = 'tet_goat_device_lock_v1';
+    const STAFF_PIN = '2026';
+
+    const DEFAULT_PRIZES = [
+      {
+        id: 'env_3',
+        label: '3 bao lì xì truyền thống',
+        icon: '🏮',
+        weight: 28,
+        capEnabled: false,
+        maxWins: 0,
+        tier: 'popular',
+        rare: false,
+        popular: true,
+      },
+      {
+        id: 'env_5',
+        label: '5 bao lì xì truyền thống',
+        icon: '🧧',
+        weight: 28,
+        capEnabled: false,
+        maxWins: 0,
+        tier: 'popular',
+        rare: false,
+        popular: true,
+      },
+      {
+        id: 'env_10',
+        label: '10 bao lì xì truyền thống',
+        icon: '🎐',
+        weight: 28,
+        capEnabled: false,
+        maxWins: 0,
+        tier: 'popular',
+        rare: false,
+        popular: true,
+      },
+      {
+        id: 'wish_next_time',
+        label: 'Chúc mừng may mắn lần sau',
+        icon: '🌸',
+        weight: 10,
+        capEnabled: false,
+        maxWins: 0,
+        tier: 'consolation',
+        rare: false,
+        popular: false,
+      },
+      {
+        id: 'env_15',
+        label: '15 bao lì xì truyền thống',
+        icon: '👑',
+        weight: 3,
+        capEnabled: true,
+        maxWins: 2,
+        tier: 'rare',
+        rare: true,
+        popular: false,
+      },
+      {
+        id: 'discount_3k',
+        label: 'Giảm 3.000đ',
+        icon: '💎',
+        weight: 3,
+        capEnabled: true,
+        maxWins: 3,
+        tier: 'rare',
+        rare: true,
+        popular: false,
+      },
+    ];
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.CONFIG);
+        if (!raw) return structuredClone(DEFAULT_PRIZES);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) return structuredClone(DEFAULT_PRIZES);
+        return DEFAULT_PRIZES.map((def) => {
+          const found = parsed.find((p) => p.id === def.id);
+          return found ? { ...def, ...found } : structuredClone(def);
+        });
+      } catch (_) {
+        return structuredClone(DEFAULT_PRIZES);
+      }
+    }
+
+    function getWinCountForPrize(prizeId) {
+      return historyLog.filter((item) => item.prizeId === prizeId).length;
+    }
+
+    function pickWeightedPrize() {
+      const eligible = prizesConfig.filter((prize) => {
+        const weight = Math.max(0, Number(prize.weight) || 0);
+        if (weight <= 0) return false;
+        if (!prize.capEnabled) return true;
+        return getWinCountForPrize(prize.id) < Math.max(0, Number(prize.maxWins) || 0);
+      });
+
+      const pool = eligible.length > 0
+        ? eligible
+        : [prizesConfig.find((p) => p.id === 'env_10') || prizesConfig[0]];
+
+      const totalWeight = pool.reduce((sum, p) => sum + Math.max(0, Number(p.weight) || 0), 0);
+      if (totalWeight <= 0) return pool[0] || DEFAULT_PRIZES[0];
+
+      let r = Math.random() * totalWeight;
+      for (const prize of pool) {
+        r -= Math.max(0, Number(prize.weight) || 0);
+        if (r <= 0) return prize;
+      }
+      return pool[pool.length - 1];
+    }
+
+    function generateVoucherCode(entryId) {
+      const seed = String(entryId || Date.now()).replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase().padStart(4, '0');
+      return `DE2026-${seed}`;
+    }
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        console.error('Failed to load history:', err);
+        return [];
+      }
+    }
+
+    let prizesConfig = loadConfig();
+    let historyLog = loadHistory();
+    let soundEnabled = localStorage.getItem(STORAGE_KEYS.SOUND) !== 'false';
+    let boxCount = Number(localStorage.getItem(STORAGE_KEYS.BOX_COUNT)) === 6 ? 6 : 9;
+    let customerName = (localStorage.getItem(STORAGE_KEYS.CUSTOMER_NAME) || '').trim();
+    let openedBoxes = new Set();
+    let selectedBoxIndex = null;
+    let spotlightIndex = 1;
+    let boxLayoutMode = 'grid';
+    let smashMode = 'three'; // 'three' | 'instant'
+    let currentHits = 0;
+    let isAnimating = false;
+    let lastTiltTime = 0;
+      { code: 'AT-02', palette: 'Hoàng Kim', seal: 'Phúc', glyph: '福', accent: '#fde047', lidFrom: '#fef08a', lidTo: '#ca8a04', bodyFrom: '#991b1b', bodyTo: '#450a0a', craft: 'Dây lụa cung đình' },
+      { code: 'AT-03', palette: 'Ngọc Bích', seal: 'Lộc', glyph: '祿', accent: '#6ee7b7', lidFrom: '#a7f3d0', lidTo: '#059669', bodyFrom: '#7f1d1d', bodyTo: '#3b0712', craft: 'Viền ngọc khai xuân' },
+      { code: 'AT-04', palette: 'Đào Hồng', seal: 'Thọ', glyph: '壽', accent: '#fda4af', lidFrom: '#fecdd3', lidTo: '#e11d48', bodyFrom: '#881337', bodyTo: '#4c0519', craft: 'Nhũ hoa đào Tết' },
+      { code: 'AT-05', palette: 'Hổ Phách', seal: 'Mai', glyph: '✿', accent: '#fdba74', lidFrom: '#fed7aa', lidTo: '#ea580c', bodyFrom: '#7c2d12', bodyTo: '#431407', craft: 'Sơn mài cổ truyền' },
+      { code: 'AT-06', palette: 'Tử Cẩm', seal: 'Cúc', glyph: '❀', accent: '#f0abfc', lidFrom: '#f5d0fe', lidTo: '#c026d3', bodyFrom: '#701a75', bodyTo: '#3b0764', craft: 'Chỉ kim tuyến quý' },
+      { code: 'AT-07', palette: 'Thủy Ngọc', seal: 'Trúc', glyph: '🎋', accent: '#67e8f9', lidFrom: '#a5f3fc', lidTo: '#0891b2', bodyFrom: '#7f1d1d', bodyTo: '#164e63', craft: 'Khắc họa quân tử' },
+      { code: 'AT-08', palette: 'Kim Sa', seal: 'Lan', glyph: '🌺', accent: '#fcd34d', lidFrom: '#fde68a', lidTo: '#b45309', bodyFrom: '#9a3412', bodyTo: '#450a0a', craft: 'Ánh kim sa lộc' },
+      { code: 'AT-09', palette: 'Ngự Y', seal: 'Như Ý', glyph: '🏮', accent: '#f87171', lidFrom: '#fecaca', lidTo: '#dc2626', bodyFrom: '#6b070e', bodyTo: '#2c0205', craft: 'Ấn triện đại cát' },
+    ];
+      try {
+        localStorage.setItem(STORAGE_KEYS.DEVICE_LOCK, serialized);
+      } catch (_) {}
+      try {
+        const maxAge = 60 * 60 * 24 * 365;
+        document.cookie = `${DEVICE_LOCK_COOKIE}=${encodeURIComponent(serialized)}; max-age=${maxAge}; path=/; SameSite=Lax`;
+      } catch (_) {}
+    }
+
+    function getDeviceLock() {
+      try {
+        const rawLocal = localStorage.getItem(STORAGE_KEYS.DEVICE_LOCK);
+        if (rawLocal) return JSON.parse(rawLocal);
+      } catch (_) {}
+      try {
+        const rawCookie = getCookieValue(DEVICE_LOCK_COOKIE);
+        if (rawCookie) return JSON.parse(rawCookie);
+      } catch (_) {}
+      return null;
+    }
+
+    function getDeviceFingerprint() {
+      try {
+        const raw = [
+          navigator.userAgent || '',
+          navigator.language || '',
+          screen.width || 0,
+          screen.height || 0,
+          screen.colorDepth || 0,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+        ].join('|');
+        let hash = 0;
+        for (let i = 0; i < raw.length; i++) {
+          hash = ((hash << 5) - hash + raw.charCodeAt(i)) | 0;
+        }
+        return 'fp_' + Math.abs(hash).toString(36);
+      } catch (_) {
+        return 'fp_default';
+      }
+    }
+
+    function clearDeviceLock() {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.DEVICE_LOCK);
+      } catch (_) {}
+      try {
+        document.cookie = `${DEVICE_LOCK_COOKIE}=; max-age=0; path=/; SameSite=Lax`;
+      } catch (_) {}
+    }
+
+    function isDeviceLocked() {
+      return Boolean(getDeviceLock());
+    }
+
+    // =========================================================================
+    // 2. WEB AUDIO API SOUND EFFECTS (NO EXTERNAL URLS)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playShakeSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [0, 0.14, 0.28, 0.42].forEach((offset, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190 + idx * 25, now + offset);
+        gain.gain.setValueAtTime(0.08, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.1);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.11);
+      });
+    }
+
+    function playSmashHitSound(hitNumber, isFinalBreak = false) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      // Metallic/wood thud
+      const thud = ctx.createOscillator();
+      const thudGain = ctx.createGain();
+      thud.type = 'triangle';
+      const baseFreq = isFinalBreak ? 115 : 155 + hitNumber * 28;
+      thud.frequency.setValueAtTime(baseFreq, now);
+      thud.frequency.exponentialRampToValueAtTime(48, now + 0.18);
+      thudGain.gain.setValueAtTime(isFinalBreak ? 0.24 : 0.18, now);
+      thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      thud.connect(thudGain);
+      thudGain.connect(ctx.destination);
+      thud.start(now);
+      thud.stop(now + 0.21);
+
+      // Crack / lacquer chime
+      const crack = ctx.createOscillator();
+      const crackGain = ctx.createGain();
+      crack.type = isFinalBreak ? 'sawtooth' : 'square';
+      crack.frequency.setValueAtTime(isFinalBreak ? 920 : 540 + hitNumber * 180, now + 0.02);
+      crack.frequency.exponentialRampToValueAtTime(220, now + 0.12);
+      crackGain.gain.setValueAtTime(isFinalBreak ? 0.09 : 0.055, now + 0.02);
+      crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      crack.connect(crackGain);
+      crackGain.connect(ctx.destination);
+      crack.start(now + 0.02);
+      crack.stop(now + 0.14);
+    }
+
+    function playWinSound(isRare) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = isRare
+        ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
+        : [523.25, 659.25, 783.99, 1046.5];
+
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const start = now + i * 0.085;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.12, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.36);
+      });
+    }
+
+    // =========================================================================
+    // 3. CONFETTI PARTICLE SYSTEM
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiFrameId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 95) {
+      // Fallback to common 5-envelope prize if all restricted prizes hit their cap
+      const pool = eligible.length > 0
+        ? eligible
+        : [prizesConfig.find((p) => p.id === 'env_5') || prizesConfig[0]];
+
+      const totalWeight = pool.reduce((sum, p) => sum + Math.max(0, Number(p.weight) || 0), 0);
+      if (totalWeight <= 0) return pool[0] || DEFAULT_PRIZES[0];
+
+      let r = Math.random() * totalWeight;
+      for (const prize of pool) {
+        r -= Math.max(0, Number(prize.weight) || 0);
+        if (r <= 0) return prize;
+      }
+      return pool[pool.length - 1];
+    }
+
+    // =========================================================================
+    // 6. RENDER BOXES, CUSTOMER GATE & OPENING MECHANIC
+    // =========================================================================
+    function syncCustomerUI() {
+      const input = document.getElementById('customerNameInput');
+      const badge = document.getElementById('customerGreetingBadge');
+      const greetingName = document.getElementById('customerGreetingName');
+      const errorEl = document.getElementById('customerNameError');
+      const lockedBanner = document.getElementById('deviceLockedBanner');
+      const gateCard = document.getElementById('customerGateCard');
+      const step1 = document.getElementById('step1Pill');
+      const step2 = document.getElementById('step2Pill');
+      const step3 = document.getElementById('step3Pill');
+
+      if (input && input.value !== customerName) {
+        input.value = customerName;
+      }
+
+      if (customerName) {
+        badge.classList.remove('hidden');
+        greetingName.textContent = customerName;
+        errorEl.classList.add('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const lockInfo = getDeviceLock();
+      if (lockInfo) {
+        lockedBanner.classList.remove('hidden');
+        gateCard.classList.add('opacity-70');
+        document.getElementById('lockedCustomerName').textContent = lockInfo.customerName || 'Quý khách';
+        document.getElementById('lockedPrizeText').textContent = `${lockInfo.icon || '🧧'} ${lockInfo.label}`;
+        const codeBadge = document.getElementById('lockedCodeBadge');
+        if (lockInfo.voucherCode) {
+          codeBadge.textContent = `Mã: ${lockInfo.voucherCode}`;
+          codeBadge.classList.remove('hidden');
+        } else {
+          codeBadge.classList.add('hidden');
+        }
+        document.getElementById('lockedTimeText').textContent = lockInfo.timestamp || '';
+        step1.className = 'px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/50 text-emerald-200';
+        step2.className = 'px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/50 text-emerald-200';
+        step3.className = 'px-3 py-1 rounded-full bg-amber-300 text-red-950';
+      } else {
+        lockedBanner.classList.add('hidden');
+        gateCard.classList.remove('opacity-70');
+        if (customerName) {
+          step1.className = 'px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/50 text-emerald-200';
+          step2.className = 'px-3 py-1 rounded-full bg-amber-300 text-red-950';
+          step3.className = 'px-3 py-1 rounded-full bg-red-900/80 border border-amber-300/35 text-amber-200/80';
+        } else {
+          step1.className = 'px-3 py-1 rounded-full bg-amber-300 text-red-950';
+          step2.className = 'px-3 py-1 rounded-full bg-red-900/80 border border-amber-300/35 text-amber-200/80';
+          step3.className = 'px-3 py-1 rounded-full bg-red-900/80 border border-amber-300/35 text-amber-200/80';
+        }
+      }
+
+      updateSelectionPreviewBar();
+    }
+
+    function updateSelectionPreviewBar() {
+      const textEl = document.getElementById('selectionPreviewText');
+      const badgeEl = document.getElementById('selectionCraftBadge');
+      const btn = document.getElementById('confirmOpenSelectedBtn');
+      const changeBtn = document.getElementById('changeBoxBtn');
+      const locked = isDeviceLocked();
+
+      if (locked) {
+        badgeEl.textContent = '1/1';
+        textEl.textContent = 'Thiết bị đã hoàn tất lượt mở hộp (1/1).';
+        btn.disabled = true;
+        btn.textContent = '🔒 Đã dùng lượt';
+        changeBtn.disabled = true;
+        return;
+      }
+
+      changeBtn.disabled = false;
+
+      if (selectedBoxIndex && !openedBoxes.has(selectedBoxIndex)) {
+        const craft = BESPOKE_BOXES[(selectedBoxIndex - 1) % BESPOKE_BOXES.length];
+        badgeEl.textContent = craft.code;
+        textEl.innerHTML = `Đang chọn <strong class="text-amber-300">Hộp #${selectedBoxIndex} (${craft.palette} • Ấn ${craft.seal})</strong> — Nhấn <strong>Mở hộp này</strong> hoặc đổi hộp khác.`;
+        btn.disabled = false;
+        btn.textContent = `🧧 Mở Hộp #${selectedBoxIndex}`;
+      } else {
+        badgeEl.textContent = 'CHỌN';
+        textEl.textContent = 'Chưa chọn hộp nào — chạm vào một hộp quà thủ công hoặc bấm Bốc ngẫu nhiên.';
+        btn.disabled = true;
+        btn.textContent = '🧧 Mở hộp này';
+      }
+    }
+
+    function selectBox(boxIndex) {
+      if (isAnimating || isDeviceLocked() || openedBoxes.has(boxIndex)) return;
+      selectedBoxIndex = boxIndex;
+      spotlightIndex = boxIndex;
+      currentHits = 0;
+      syncSmashArenaUI();
+      renderBoxes();
+      updateSelectionPreviewBar();
+    }
+
+    function createBespokeBoxElement(i, locked) {
+      const isOpened = openedBoxes.has(i);
+      const isSelected = !locked && !isOpened && selectedBoxIndex === i;
+      const disabled = isOpened || locked;
+      const craft = BESPOKE_BOXES[(i - 1) % BESPOKE_BOXES.length];
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.boxIndex = i;
+      btn.disabled = disabled;
+      btn.style.setProperty('--ribbon-accent', craft.accent);
+      btn.className = `bespoke-box-stage gift-card group relative rounded-3xl gold-border p-5 sm:p-6 flex flex-col items-center justify-center min-h-[228px] sm:min-h-[258px] cursor-pointer overflow-hidden ${
+        isSelected ? 'is-selected' : ''
+      } ${disabled ? 'opacity-65 cursor-not-allowed' : ''}`;
+
+      btn.innerHTML = `
+        <div class="w-full flex items-center justify-between gap-2 mb-2 relative z-20">
+          <span class="px-2.5 py-0.5 rounded-full bg-black/40 border border-amber-300/40 text-[10px] font-mono font-bold text-amber-200">
+            ${craft.code}
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+            isSelected
+              ? 'bg-amber-300 text-red-950'
+              : 'bg-red-950/65 text-amber-200/90 border border-amber-300/30'
+          }">
+            ${isSelected ? 'ĐANG CHỌN' : craft.palette}
+          </span>
+        </div>
+
+        <div class="box-lid w-36 sm:w-40 h-7 rounded-xl border-2 border-amber-100/90 shadow-lg flex items-center justify-center relative z-10 -mb-1.5" style="background: linear-gradient(90deg, ${craft.lidFrom}, ${craft.accent}, ${craft.lidTo});">
+          <span class="px-2.5 py-0.5 rounded-full bg-red-950/90 text-amber-200 text-[11px] font-extrabold tracking-wide border border-amber-300/50">
+            HỘP #${i} • ${craft.seal}
+          </span>
+        </div>
+
+        <div class="bespoke-ribbon-cross w-32 sm:w-36 h-24 sm:h-28 rounded-2xl border-2 border-amber-300/80 shadow-inner flex flex-col items-center justify-center relative overflow-hidden" style="background: linear-gradient(160deg, ${craft.bodyFrom}, ${craft.bodyTo});">
+          <div class="relative z-10 w-12 h-12 rounded-full bg-red-950/95 border-2 border-amber-300 flex items-center justify-center text-xl font-bold text-amber-200 shadow-lg">
+            ${locked ? '🔒' : isOpened ? '✓' : isSelected ? '✨' : craft.glyph}
+          </div>
+        </div>
+
+        <span class="mt-3 text-xs sm:text-sm font-bold text-amber-100 tracking-wide">
+          ${locked ? 'Thiết bị đã dùng lượt' : isOpened ? 'Đã mở hộp' : isSelected ? 'Bấm lần nữa để mở' : 'Chạm để chọn hộp'}
+        </span>
+        <span class="text-[11px] text-amber-200/70 mt-0.5">${craft.craft}</span>
+      `;
+
+      btn.addEventListener('click', () => {
+        if (selectedBoxIndex === i) {
+          triggerSmashHit();
+        } else {
+          selectBox(i);
+        }
+      });
+      return btn;
+    }
+    function syncSmashArenaUI() {
+      const locked = isDeviceLocked();
+      const hasBox = Boolean(selectedBoxIndex && !openedBoxes.has(selectedBoxIndex));
+      const requiredHits = smashMode === 'instant' ? 1 : 3;
+
+      const titleEl = document.getElementById('smashArenaTitle');
+      const calloutEl = document.getElementById('smashCallout');
+      const badgeEl = document.getElementById('smashBoxBadge');
+      const glyphEl = document.getElementById('smashCenterGlyph');
+      const hintEl = document.getElementById('smashHintText');
+      const meterLabel = document.getElementById('hitMeterLabel');
+      const chargeBar = document.getElementById('hitChargeBar');
+      const hitBtn = document.getElementById('smashHitBtn');
+      const hitBtnLabel = document.getElementById('smashHitBtnLabel');
+      const tiltBtn = document.getElementById('tiltShakeBtn');
+      const lidEl = document.getElementById('smashLid');
+      const stageBtn = document.getElementById('smashTargetBtn');
+
+      const c1 = document.getElementById('crackTier1');
+      const c2 = document.getElementById('crackTier2');
+      const c3 = document.getElementById('crackTier3');
+      const pip1 = document.getElementById('hitPip1');
+      const pip2 = document.getElementById('hitPip2');
+      const pip3 = document.getElementById('hitPip3');
+
+      const mode3Btn = document.getElementById('modeThreeHitsBtn');
+      const modeInstBtn = document.getElementById('modeInstantBtn');
+      if (smashMode === 'instant') {
+        modeInstBtn.className = 'px-3.5 py-2 rounded-lg bg-amber-300 text-red-950 cursor-pointer transition';
+        mode3Btn.className = 'px-3.5 py-2 rounded-lg text-amber-100 hover:bg-red-900/70 cursor-pointer transition';
+      } else {
+        mode3Btn.className = 'px-3.5 py-2 rounded-lg bg-amber-300 text-red-950 cursor-pointer transition';
+        modeInstBtn.className = 'px-3.5 py-2 rounded-lg text-amber-100 hover:bg-red-900/70 cursor-pointer transition';
+      }
+
+      if (locked) {
+        titleEl.textContent = 'Thiết bị đã hoàn tất lượt đập hộp';
+        calloutEl.textContent = 'Mỗi thiết bị chỉ được sử dụng 1 lượt. Cần mở khóa thì nhờ nhân viên nhập mã PIN.';
+        badgeEl.textContent = 'ĐÃ DÙNG';
+        glyphEl.textContent = '🔒';
+        hintEl.textContent = 'Khóa 1/1';
+        meterLabel.textContent = 'Hoàn tất';
+        chargeBar.style.width = '100%';
+        hitBtn.disabled = true;
+        tiltBtn.disabled = true;
+        stageBtn.disabled = true;
+        hitBtnLabel.textContent = '🔒 Đã dùng lượt';
+        return;
+      }
+
+      if (!hasBox) {
+        titleEl.textContent = 'Chọn 1 hộp để vung búa vàng';
+        calloutEl.textContent = 'Chạm vào hộp ở lưới/Spotlight hoặc bấm Bốc ngẫu nhiên để đưa hộp vào sân đập.';
+        badgeEl.textContent = 'CHƯA CHỌN';
+        glyphEl.textContent = '🐐';
+        hintEl.textContent = 'Chưa chọn hộp';
+        meterLabel.textContent = `0 / ${requiredHits} nhát`;
+        chargeBar.style.width = '0%';
+        hitBtn.disabled = true;
+        tiltBtn.disabled = true;
+        stageBtn.disabled = true;
+        hitBtnLabel.textContent = smashMode === 'instant' ? '⚡ Đập tức thì' : '🔨 Đập hộp (0/3)';
+        c1.classList.remove('opacity-100');
+        c2.classList.remove('opacity-100');
+        c3.classList.remove('opacity-100');
+        return;
+      }
+
+      const craft = BESPOKE_BOXES[(selectedBoxIndex - 1) % BESPOKE_BOXES.length];
+      stageBtn.disabled = false;
+      hitBtn.disabled = isAnimating;
+      tiltBtn.disabled = isAnimating;
+      stageBtn.style.setProperty('--ribbon-accent', craft.accent);
+      stageBtn.style.background = `linear-gradient(160deg, ${craft.bodyFrom}, ${craft.bodyTo})`;
+      lidEl.style.background = `linear-gradient(90deg, ${craft.lidFrom}, ${craft.accent}, ${craft.lidTo})`;
+      badgeEl.textContent = `HỘP #${selectedBoxIndex} • ${craft.seal}`;
+      glyphEl.textContent = craft.glyph;
+      titleEl.textContent = `Đập Hộp #${selectedBoxIndex} (${craft.code})`;
+
+      const pct = Math.min(100, Math.round((currentHits / requiredHits) * 100));
+      chargeBar.style.width = `${pct}%`;
+      meterLabel.textContent = `${currentHits} / ${requiredHits} nhát`;
+
+      if (smashMode === 'instant') {
+        hitBtnLabel.textContent = '⚡ Đập tức thì';
+        hintEl.textContent = 'Bấm để phá hộp ngay';
+        calloutEl.textContent = 'Chế độ Đập tức thì: 1 nhát búa vàng mở lộc ngay lập tức!';
+      } else {
+        hitBtnLabel.textContent = `🔨 Đập hộp (${currentHits}/3)`;
+        hintEl.textContent = currentHits === 0 ? 'Vung búa nhát đầu tiên!' : currentHits === 1 ? 'Nứt rồi! Đập tiếp!' : 'Sắp vỡ! Nhát cuối!';
+      }
+
+      c1.classList.toggle('opacity-100', currentHits >= 1);
+      c2.classList.toggle('opacity-100', currentHits >= 2 || (smashMode === 'instant' && currentHits >= 1));
+      c3.classList.toggle('opacity-100', currentHits >= 3);
+
+      const activePipClass = 'py-1.5 rounded-xl bg-amber-300 text-red-950 font-extrabold shadow';
+      const idlePipClass = 'py-1.5 rounded-xl bg-red-900/50 border border-amber-300/25 text-amber-200/75 font-bold';
+      pip1.className = currentHits >= 1 ? activePipClass : idlePipClass;
+      pip2.className = currentHits >= 2 ? activePipClass : idlePipClass;
+      pip3.className = currentHits >= 3 ? activePipClass : idlePipClass;
+    }
+
+    function spawnSmashEffects(isFinalBreak) {
+      const layer = document.getElementById('smashEffectsLayer');
+      if (!layer) return;
+
+      const ring = document.createElement('div');
+      ring.className = 'shockwave-ring';
+      layer.appendChild(ring);
+      setTimeout(() => ring.remove(), 600);
+
+      const sparkCount = isFinalBreak ? 18 : 9;
+      for (let i = 0; i < sparkCount; i++) {
+        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.4;
+        const dist = (isFinalBreak ? 95 : 58) + Math.random() * 45;
+        const spark = document.createElement('div');
+        spark.className = 'smash-spark';
+        spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        layer.appendChild(spark);
+        setTimeout(() => spark.remove(), 560);
+      }
+    }
+
+    function triggerSmashHit() {
+      if (isAnimating) return;
+
+      if (isDeviceLocked()) {
+        showToast('Thiết bị này đã sử dụng lượt mở hộp (1/1).', '🔒');
+        syncCustomerUI();
+        syncSmashArenaUI();
+        return;
+      }
+
+      const inputVal = (document.getElementById('customerNameInput').value || '').trim();
+      if (inputVal) {
+        customerName = inputVal;
+        localStorage.setItem(STORAGE_KEYS.CUSTOMER_NAME, customerName);
+        syncCustomerUI();
+      }
+
+      if (!customerName) {
+        const err = document.getElementById('customerNameError');
+        err.classList.remove('hidden');
+        document.getElementById('customerNameInput').focus();
+        showToast('Vui lòng nhập tên khách hàng trước khi đập hộp!', '📝');
+        return;
+      }
+
+      if (!selectedBoxIndex || openedBoxes.has(selectedBoxIndex)) {
+        showToast('Hãy chọn 1 hộp quà trước khi đập!', '🎁');
+        return;
+      }
+
+      const boxIndex = selectedBoxIndex;
+      const requiredHits = smashMode === 'instant' ? 1 : 3;
+      const nextHits = currentHits + 1;
+      const isFinalBreak = nextHits >= requiredHits;
+
+      isAnimating = true;
+      currentHits = nextHits;
+
+      const mallet = document.getElementById('goldenMallet');
+      const stageBox = document.getElementById('smashStageBox');
+      const lidEl = document.getElementById('smashLid');
+      const calloutEl = document.getElementById('smashCallout');
+
+      mallet.classList.remove('animate-mallet-swing');
+      stageBox.classList.remove('animate-stage-shake');
+      void mallet.offsetWidth;
+      mallet.classList.add('animate-mallet-swing');
+
+      setTimeout(() => {
+        stageBox.classList.add('animate-stage-shake');
+        spawnSmashEffects(isFinalBreak);
+        playSmashHitSound(nextHits, isFinalBreak);
+
+        if (!isFinalBreak) {
+          calloutEl.textContent = nextHits === 1 ? '💥 Rạn nứt! Đập tiếp nhát thứ 2!' : '🔥 Sắp vỡ rồi! tung cú đập cuối cùng!';
+          showToast(nextHits === 1 ? 'Rạn nứt!' : 'Sắp vỡ rồi!', '🔨');
+          syncSmashArenaUI();
+          setTimeout(() => {
+            stageBox.classList.remove('animate-stage-shake');
+            isAnimating = false;
+            syncSmashArenaUI();
+          }, 260);
+          return;
+        }
+
+        // Final break: pop lid & reveal reward
+        calloutEl.textContent = '✨ Bùng nổ lộc dê! Đang mở phiếu thưởng...';
+        lidEl.classList.add('box-lid-open');
+        openedBoxes.add(boxIndex);
+
+        setTimeout(() => {
+          const prize = pickWeightedPrize();
+          const timestamp = new Date().toLocaleString('vi-VN');
+          const entryId = Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+          const isConsolation = prize.tier === 'consolation' || prize.id === 'wish_next_time';
+          const voucherCode = isConsolation ? '' : generateVoucherCode(entryId);
+          const entry = {
+            id: entryId,
+            voucherCode,
+            customerName,
+            boxIndex,
+            prizeId: prize.id,
+            label: prize.label,
+            icon: prize.icon,
+            tier: prize.tier || (prize.rare ? 'rare' : 'popular'),
+            rare: Boolean(prize.rare),
+            timestamp,
+          };
+
+          historyLog.unshift(entry);
+          try {
+            localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(historyLog));
+          } catch (err) {
+            console.error('Failed to save history:', err);
+          }
+
+          setDeviceLock({
+            fingerprint: getDeviceFingerprint(),
+            customerName,
+            boxIndex,
+            prizeId: prize.id,
+            label: prize.label,
+            icon: prize.icon,
+            voucherCode,
+            timestamp,
+          });
+
+          lidEl.classList.remove('box-lid-open');
+          stageBox.classList.remove('animate-stage-shake');
+          currentHits = 0;
+          selectedBoxIndex = null;
+
+          playWinSound(Boolean(prize.rare));
+          launchConfetti(prize.rare ? 145 : isConsolation ? 35 : 85);
+          openRewardModal(prize, customerName, { boxIndex, timestamp, voucherCode });
+          syncCustomerUI();
+          syncSmashArenaUI();
+          renderBoxes();
+          renderSettingsAndHistory();
+          isAnimating = false;
+        }, 460);
+      }, 145);
+    }
+
+    function handleOpenBox(boxIndex, btnEl) {
+      selectBox(boxIndex);
+      if (btnEl) triggerSmashHit();
+    }
+
+      stage.classList.remove('hidden');
+      if (spotlightIndex > boxCount) spotlightIndex = 1;
+      if (spotlightIndex < 1) spotlightIndex = boxCount;
+
+      host.innerHTML = '';
+      host.appendChild(createBespokeBoxElement(spotlightIndex, locked));
+
+      dots.innerHTML = '';
+      for (let i = 1; i <= boxCount; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        const active = i === spotlightIndex;
+        dot.className = `px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition ${
+          active
+            ? 'bg-amber-300 text-red-950'
+            : 'bg-red-950/80 text-amber-200/80 border border-amber-300/30 hover:bg-red-900'
+        }`;
+        dot.textContent = `#${i}`;
+        dot.addEventListener('click', () => {
+          spotlightIndex = i;
+          renderBoxes();
+        });
+        dots.appendChild(dot);
+      }
+    }
+
+    function renderBoxes() {
+      const grid = document.getElementById('boxesGrid');
+      const locked = isDeviceLocked();
+      const gridBtn = document.getElementById('layoutGridBtn');
+      const spotBtn = document.getElementById('layoutSpotlightBtn');
+
+      document.getElementById('boxCountLabel').textContent = boxCount;
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6';
+
+      if (boxLayoutMode === 'spotlight') {
+        gridBtn.className = 'px-3 py-1.5 rounded-lg text-amber-100 hover:bg-red-900/70 cursor-pointer transition';
+        spotBtn.className = 'px-3 py-1.5 rounded-lg bg-amber-300 text-red-950 cursor-pointer transition';
+        grid.classList.add('hidden');
+      } else {
+        gridBtn.className = 'px-3 py-1.5 rounded-lg bg-amber-300 text-red-950 cursor-pointer transition';
+        spotBtn.className = 'px-3 py-1.5 rounded-lg text-amber-100 hover:bg-red-900/70 cursor-pointer transition';
+        grid.classList.remove('hidden');
+      }
+
+      renderSpotlightStage(locked);
+
+      grid.innerHTML = '';
+      for (let i = 1; i <= boxCount; i++) {
+        grid.appendChild(createBespokeBoxElement(i, locked));
+      }
+    }
+
+    function selectBox(boxIndex) {
+      if (isAnimating || isDeviceLocked() || openedBoxes.has(boxIndex)) return;
+      selectedBoxIndex = boxIndex;
+      renderBoxes();
+      updateSelectionPreviewBar();
+    }
+
+    function renderBoxes() {
+      const grid = document.getElementById('boxesGrid');
+      const locked = isDeviceLocked();
+      document.getElementById('boxCountLabel').textContent = boxCount;
+      grid.className = 'grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6';
+
+      grid.innerHTML = '';
+      for (let i = 1; i <= boxCount; i++) {
+        const isOpened = openedBoxes.has(i);
+        const isSelected = !locked && !isOpened && selectedBoxIndex === i;
+        const disabled = isOpened || locked;
+        const tag = LUCK_TAGS[(i - 1) % LUCK_TAGS.length];
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.boxIndex = i;
+        btn.disabled = disabled;
+        btn.className = `gift-card group relative rounded-3xl gold-border p-5 sm:p-7 flex flex-col items-center justify-center min-h-[198px] sm:min-h-[232px] cursor-pointer overflow-hidden ${
+          isSelected ? 'is-selected' : ''
+        } ${disabled ? 'opacity-65 cursor-not-allowed' : ''}`;
+
+        btn.innerHTML = `
+          <span class="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-black/35 border border-amber-300/35 text-[10px] font-bold text-amber-200">
+            ${tag}
+          </span>
+          ${isSelected ? '<span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-amber-300 text-red-950 text-[10px] font-black">ĐANG CHỌN</span>' : ''}
+          <div class="box-lid w-32 sm:w-36 h-7 rounded-xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 border-2 border-amber-100 shadow-lg flex items-center justify-center relative z-10 -mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-red-800 text-amber-200 text-[11px] font-extrabold tracking-wide">
+              HỘP #${i}
+            </span>
+          </div>
+          <div class="w-28 sm:w-32 h-24 sm:h-28 rounded-2xl bg-gradient-to-b from-red-600 to-red-900 border-2 border-amber-300/80 shadow-inner flex flex-col items-center justify-center relative">
+            <div class="w-5 h-full bg-amber-300/90 absolute"></div>
+            <div class="relative z-10 w-11 h-11 rounded-full bg-red-950 border-2 border-amber-300 flex items-center justify-center text-xl shadow-md">
+              ${locked ? '🔒' : isOpened ? '✓' : isSelected ? '✨' : '🐐'}
+            </div>
+          </div>
+          <span class="mt-3 text-xs sm:text-sm font-bold text-amber-200 tracking-wide">
+            ${locked ? 'Thiết bị đã dùng lượt' : isOpened ? 'Đã mở hộp' : isSelected ? 'Bấm lần nữa để mở' : 'Chạm để chọn hộp'}
+          </span>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (selectedBoxIndex === i) {
+            handleOpenBox(i, btn);
+          } else {
+            selectBox(i);
+          }
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    function handleOpenBox(boxIndex, btnEl) {
+      if (isAnimating || openedBoxes.has(boxIndex)) return;
+
+      if (isDeviceLocked()) {
+        showToast('Thiết bị này đã sử dụng lượt mở hộp (1/1).', '🔒');
+        syncCustomerUI();
+        renderBoxes();
+        return;
+      }
+
+      const inputVal = (document.getElementById('customerNameInput').value || '').trim();
+      if (inputVal) {
+        customerName = inputVal;
+        localStorage.setItem(STORAGE_KEYS.CUSTOMER_NAME, customerName);
+        syncCustomerUI();
+      }
+
+      if (!customerName) {
+        const err = document.getElementById('customerNameError');
+        err.classList.remove('hidden');
+        document.getElementById('customerNameInput').focus();
+        showToast('Vui lòng nhập tên khách hàng trước khi mở hộp!', '📝');
+        return;
+      }
+
+      isAnimating = true;
+      openedBoxes.add(boxIndex);
+
+      playShakeSound();
+      btnEl.classList.add('animate-shake');
+
+      const lidEl = btnEl.querySelector('.box-lid');
+      setTimeout(() => {
+        if (lidEl) lidEl.classList.add('box-lid-open');
+      }, 420);
+
+      setTimeout(() => {
+        const prize = pickWeightedPrize();
+        const timestamp = new Date().toLocaleString('vi-VN');
+        const entryId = Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+        const isConsolation = prize.tier === 'consolation' || prize.id === 'wish_next_time';
+        const voucherCode = isConsolation ? '' : generateVoucherCode(entryId);
+        const entry = {
+          id: entryId,
+          voucherCode,
+          customerName,
+          boxIndex,
+          prizeId: prize.id,
+          label: prize.label,
+          icon: prize.icon,
+          tier: prize.tier || (prize.rare ? 'rare' : 'popular'),
+          rare: Boolean(prize.rare),
+          timestamp,
+        };
+
+        historyLog.unshift(entry);
+        try {
+          localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(historyLog));
+        } catch (err) {
+          console.error('Failed to save history:', err);
+        }
+
+        // Lock device after 1 play
+        setDeviceLock({
+          fingerprint: getDeviceFingerprint(),
+          customerName,
+          boxIndex,
+          prizeId: prize.id,
+          label: prize.label,
+          icon: prize.icon,
+          voucherCode,
+          timestamp,
+        });
+
+        btnEl.disabled = true;
+        btnEl.classList.remove('animate-shake');
+        btnEl.classList.add('opacity-70', 'cursor-not-allowed');
+        const statusSpan = btnEl.querySelector('span:last-child');
+        if (statusSpan) statusSpan.textContent = `Trúng: ${prize.label}`;
+
+        playWinSound(Boolean(prize.rare));
+        launchConfetti(prize.rare ? 145 : isConsolation ? 35 : 85);
+        openRewardModal(prize, customerName, { boxIndex, timestamp, voucherCode });
+        syncCustomerUI();
+        renderBoxes();
+        renderSettingsAndHistory();
+        isAnimating = false;
+      }, 720);
+    }
+
+    function openRewardModal(prize, name, meta = {}) {
+      const tierStamp = document.getElementById('rewardTierStamp');
+      const voucherHeaderLabel = document.getElementById('voucherHeaderLabel');
+      const voucherCodeRow = document.getElementById('voucherCodeRow');
+      const blessingNoteBox = document.getElementById('blessingNoteBox');
+      const isConsolation = prize.tier === 'consolation' || prize.id === 'wish_next_time';
+
+      if (prize.rare) {
+        tierStamp.className = 'seal-pulse inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 text-red-950 text-xs font-black uppercase tracking-wider border border-white/60';
+        tierStamp.innerHTML = '<span>👑</span><span>Hạn Chế • Ấn Lộc Hoàng Gia</span>';
+      } else if (isConsolation) {
+        tierStamp.className = 'seal-pulse inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-red-950/90 text-amber-200 text-xs font-extrabold uppercase tracking-wider border border-amber-200/60';
+        tierStamp.innerHTML = '<span>🌸</span><span>Lời Chúc Đầu Xuân</span>';
+      } else {
+        tierStamp.className = 'seal-pulse inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-300 text-red-950 text-xs font-extrabold uppercase tracking-wider';
+        tierStamp.innerHTML = '<span>🏮</span><span>Phổ Biến</span>';
+      }
+
+      document.getElementById('rewardBadgeIcon').textContent = prize.icon;
+      document.getElementById('rewardCustomerName').textContent = name || 'Bạn';
+      document.getElementById('rewardTitle').textContent = prize.label;
+      document.getElementById('rewardBoxBadge').textContent = `Hộp #${meta.boxIndex || 1}`;
+      document.getElementById('voucherCustomerName').textContent = name || 'Khách hàng';
+      document.getElementById('voucherTimestamp').textContent = meta.timestamp || new Date().toLocaleString('vi-VN');
+
+      if (isConsolation) {
+        voucherHeaderLabel.textContent = 'Thiệp Chúc Năm Con Dê';
+        voucherCodeRow.classList.add('hidden');
+        blessingNoteBox.classList.remove('hidden');
+        document.getElementById('rewardSubtitle').textContent = 'Cảm ơn bạn đã tham gia mở hộp! Chúc năm mới an khang, vạn sự cát tường.';
+      } else {
+        voucherHeaderLabel.textContent = 'Phiếu Nhận Lộc Xuân';
+        voucherCodeRow.classList.remove('hidden');
+        blessingNoteBox.classList.add('hidden');
+        document.getElementById('voucherCodeText').textContent = meta.voucherCode || generateVoucherCode(Date.now());
+        document.getElementById('copyVoucherBtn').textContent = '📋 Sao chép mã';
+        document.getElementById('rewardSubtitle').textContent = prize.rare
+          ? 'Giải lộc hạn chế năm Con Dê! Xuất trình phiếu này cho nhân viên để đổi quà.'
+          : 'Chúc năm mới an khang thịnh vượng! Xuất trình phiếu này để nhận lộc khai xuân.';
+      }
+
+      const modal = document.getElementById('rewardModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function copyVoucherCode() {
+      const code = (document.getElementById('voucherCodeText').textContent || '').trim();
+      if (!code) return;
+      const copyBtn = document.getElementById('copyVoucherBtn');
+
+      const onSuccess = () => {
+        copyBtn.textContent = '✓ Đã sao chép';
+        showToast(`Đã sao chép mã ${code}`, '📋');
+        setTimeout(() => {
+          copyBtn.textContent = '📋 Sao chép mã';
+        }, 2000);
+      };
+
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = code;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        onSuccess();
+      } catch (_) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(onSuccess).catch(() => {
+            showToast('Không thể tự sao chép, hãy chọn mã thủ công.', 'ℹ️');
+          });
+        }
+      }
+    }
+
+    function closeRewardModal() {
+      const modal = document.getElementById('rewardModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 7. SETTINGS & HISTORY RENDERING
+    // =========================================================================
+    function renderSettingsAndHistory() {
+      const configList = document.getElementById('prizeConfigList');
+      configList.innerHTML = '';
+
+      prizesConfig.forEach((prize, idx) => {
+        const wins = getWinCountForPrize(prize.id);
+        const remainingText = prize.capEnabled
+          ? `Còn lại: ${Math.max(0, prize.maxWins - wins)}/${prize.maxWins}`
+          : 'Không giới hạn';
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-red-900/45 border border-amber-300/30 p-3.5 flex flex-col gap-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-bold text-sm text-amber-100 flex items-center gap-2 flex-wrap">
+              <span>${prize.icon}</span>
+              <span>${prize.label}</span>
+              ${prize.rare ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 border border-amber-300/40">Hạn chế</span>' : ''}
+              ${prize.popular ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 border border-emerald-300/40">Phổ biến</span>' : ''}
+              ${prize.tier === 'consolation' ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-400/20 text-rose-200 border border-rose-300/40">Lời chúc / Thử lại</span>' : ''}
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-red-950/80 text-amber-300 border border-amber-300/25">
+              ${remainingText}
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 items-center text-xs">
+            <label class="flex flex-col gap-1 text-amber-200/85">
+              <span>Tỷ lệ trọng số (%)</span>
+              <input
+                type="number"
+                min="0"
+                max="100"
+                step="1"
+                value="${prize.weight}"
+                data-weight-idx="${idx}"
+                class="rounded-xl bg-red-950 border border-amber-300/40 px-2.5 py-1.5 text-amber-100 font-semibold focus:outline-none focus:border-amber-300"
+              />
+            </label>
+            <div class="flex flex-col gap-1 text-amber-200/85">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  ${prize.capEnabled ? 'checked' : ''}
+                  data-cap-toggle="${idx}"
+                  class="accent-amber-400 rounded"
+                />
+                <span>Giới hạn tối đa</span>
+              </label>
+              <input
+                type="number"
+                min="0"
+                max="999"
+                step="1"
+                value="${prize.maxWins}"
+    document.getElementById('copyVoucherBtn').addEventListener('click', copyVoucherCode);
+    document.getElementById('replayBtn').addEventListener('click', resetRound);
+    document.getElementById('closeModalBtn').addEventListener('click', closeRewardModal);
+
+    document.getElementById('resetRatesBtn').addEventListener('click', () => {
+      prizesConfig = structuredClone(DEFAULT_PRIZES);
+      saveConfig();
+      renderSettingsAndHistory();
+      showToast('Đã khôi phục tỷ lệ mặc định (52/40/4/4)', '⚙️');
+    });
+
+      // Bind config inputs
+      configList.querySelectorAll('[data-weight-idx]').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.weightIdx);
+          const val = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+          prizesConfig[i].weight = val;
+          saveConfig();
+          renderSettingsAndHistory();
+        });
+      });
+
+      configList.querySelectorAll('[data-cap-toggle]').forEach((cb) => {
+        cb.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.capToggle);
+          prizesConfig[i].capEnabled = e.target.checked;
+          saveConfig();
+          renderSettingsAndHistory();
+        });
+      });
+
+      configList.querySelectorAll('[data-cap-val]').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.capVal);
+          prizesConfig[i].maxWins = Math.max(0, Number(e.target.value) || 0);
+          saveConfig();
+          renderSettingsAndHistory();
+        });
+      });
+
+      // Stats
+      const total = historyLog.length;
+      const rare10 = getWinCountForPrize('env_10');
+      const rare15 = getWinCountForPrize('env_15');
+      const rare3k = getWinCountForPrize('discount_3k');
+      const weightSum = prizesConfig.reduce((s, p) => s + (Number(p.weight) || 0), 0);
+
+      document.getElementById('statTotalOpens').textContent = total;
+      document.getElementById('statRare10').textContent = `${rare10} (${total ? ((rare10 / total) * 100).toFixed(1) : 0}%)`;
+      document.getElementById('statRare15').textContent = `${rare15} (${total ? ((rare15 / total) * 100).toFixed(1) : 0}%)`;
+      document.getElementById('statRare3k').textContent = `${rare3k} (${total ? ((rare3k / total) * 100).toFixed(1) : 0}%)`;
+      const sumEl = document.getElementById('statWeightSum');
+      sumEl.textContent = `${weightSum}%`;
+      sumEl.className = `text-2xl font-extrabold ${weightSum === 100 ? 'text-emerald-300' : 'text-amber-300'}`;
+
+      // History table
+      const tbody = document.getElementById('historyTableBody');
+      if (historyLog.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-amber-200/60">Chưa có lượt mở hộp nào.</td></tr>';
+      } else {
+        tbody.innerHTML = historyLog
+          .map(
+            (row, idx) => `
+            <tr>
+              <td class="py-2 px-3.5 text-amber-300/80 font-mono">${historyLog.length - idx}</td>
+              <td class="py-2 px-3.5 font-semibold text-amber-200">${row.customerName || 'Khách'}</td>
+              <td class="py-2 px-3.5">Hộp #${row.boxIndex}</td>
+              <td class="py-2 px-3.5 font-semibold">${row.icon} ${row.label}</td>
+              <td class="py-2 px-3.5 font-mono text-xs text-amber-300">${row.voucherCode || '—'}</td>
+              <td class="py-2 px-3.5 text-amber-200/75 text-xs">${row.timestamp}</td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(prizesConfig));
+      } catch (err) {
+        console.error('Failed to save config:', err);
+      }
+    }
+
+    // =========================================================================
+    // 8. CONTROLS & EVENTS
+    // =========================================================================
+    function updateSoundUI() {
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Tiếng: Bật' : 'Tiếng: Tắt';
+    }
+
+    document.getElementById('saveCustomerBtn').addEventListener('click', () => {
+      const val = (document.getElementById('customerNameInput').value || '').trim();
+      if (!val) {
+        document.getElementById('customerNameError').classList.remove('hidden');
+        showToast('Vui lòng nhập tên khách hàng!', '📝');
+        return;
+      }
+      customerName = val;
+      localStorage.setItem(STORAGE_KEYS.CUSTOMER_NAME, customerName);
+      syncCustomerUI();
+      showToast(`Xin chào ${customerName}! Hãy chọn 1 hộp quà.`, '🐐');
+    });
+
+    function openUnlockModal() {
+      document.getElementById('staffPinInput').value = '';
+      document.getElementById('staffPinError').classList.add('hidden');
+      const modal = document.getElementById('unlockModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('staffPinInput').focus();
+    }
+
+    function closeUnlockModal() {
+      const modal = document.getElementById('unlockModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('staffUnlockBtn').addEventListener('click', openUnlockModal);
+    document.getElementById('adminResetDeviceBtn').addEventListener('click', openUnlockModal);
+    document.getElementById('cancelUnlockBtn').addEventListener('click', closeUnlockModal);
+
+    document.getElementById('confirmUnlockBtn').addEventListener('click', () => {
+      const pin = (document.getElementById('staffPinInput').value || '').trim();
+      if (pin !== STAFF_PIN) {
+        document.getElementById('staffPinError').classList.remove('hidden');
+        return;
+      }
+    document.getElementById('confirmOpenSelectedBtn').addEventListener('click', () => {
+      if (!selectedBoxIndex || openedBoxes.has(selectedBoxIndex)) return;
+      document.getElementById('smashArena').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      triggerSmashHit();
+    });
+
+    document.getElementById('smashTargetBtn').addEventListener('click', triggerSmashHit);
+    document.getElementById('smashHitBtn').addEventListener('click', triggerSmashHit);
+
+    document.getElementById('tiltShakeBtn').addEventListener('click', () => {
+      if (isAnimating || !selectedBoxIndex || isDeviceLocked()) return;
+      playShakeSound();
+      document.getElementById('smashStageBox').classList.remove('animate-stage-shake');
+      void document.getElementById('smashStageBox').offsetWidth;
+      document.getElementById('smashStageBox').classList.add('animate-stage-shake');
+      showToast('📳 Đã lắc dồn lực — tung búa đập ngay!', '🔥');
+      triggerSmashHit();
+    });
+
+    document.getElementById('modeThreeHitsBtn').addEventListener('click', () => {
+      smashMode = 'three';
+      currentHits = 0;
+      syncSmashArenaUI();
+    });
+
+    document.getElementById('modeInstantBtn').addEventListener('click', () => {
+      smashMode = 'instant';
+      currentHits = 0;
+      syncSmashArenaUI();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const modalOpen = !document.getElementById('rewardModal').classList.contains('hidden')
+        || !document.getElementById('unlockModal').classList.contains('hidden');
+      if (modalOpen) return;
+      if (e.code === 'Space' || e.key === 'Enter') {
+        if (selectedBoxIndex && !openedBoxes.has(selectedBoxIndex) && !isDeviceLocked()) {
+          e.preventDefault();
+          triggerSmashHit();
+        }
+      }
+    });
+
+    if (window.DeviceMotionEvent) {
+      window.addEventListener('devicemotion', (event) => {
+        const acc = event.accelerationIncludingGravity;
+        if (!acc || isAnimating || isDeviceLocked() || !selectedBoxIndex) return;
+        const mag = Math.abs(acc.x || 0) + Math.abs(acc.y || 0) + Math.abs(acc.z || 0);
+        const now = Date.now();
+        if (mag > 38 && now - lastTiltTime > 950) {
+          lastTiltTime = now;
+          triggerSmashHit();
+        }
+      });
+    }
+      const available = [];
+      for (let i = 1; i <= boxCount; i++) {
+        if (!openedBoxes.has(i)) available.push(i);
+      }
+      if (available.length === 0) return;
+      const currentPos = available.indexOf(selectedBoxIndex || spotlightIndex);
+      const nextBox = available[(currentPos + 1) % available.length];
+      selectBox(nextBox);
+      showToast(`Đã đổi sang Hộp #${nextBox}`, '↔️');
+    });
+
+    document.getElementById('layoutGridBtn').addEventListener('click', () => {
+      boxLayoutMode = 'grid';
+      renderBoxes();
+    });
+
+    document.getElementById('layoutSpotlightBtn').addEventListener('click', () => {
+      boxLayoutMode = 'spotlight';
+      spotlightIndex = selectedBoxIndex || 1;
+      renderBoxes();
+    });
+
+    document.getElementById('prevSpotlightBtn').addEventListener('click', () => {
+      spotlightIndex = spotlightIndex <= 1 ? boxCount : spotlightIndex - 1;
+      renderBoxes();
+    });
+
+    document.getElementById('nextSpotlightBtn').addEventListener('click', () => {
+      spotlightIndex = spotlightIndex >= boxCount ? 1 : spotlightIndex + 1;
+      renderBoxes();
+    });
+
+    document.getElementById('randomPickBtn').addEventListener('click', () => {
+      if (isDeviceLocked()) {
+        showToast('Thiết bị đã sử dụng lượt mở hộp (1/1).', '🔒');
+        return;
+      }
+      const available = [];
+      for (let i = 1; i <= boxCount; i++) {
+        if (!openedBoxes.has(i)) available.push(i);
+      }
+      if (available.length === 0) return;
+      const pick = available[Math.floor(Math.random() * available.length)];
+      selectBox(pick);
+      showToast(`Đã chọn ngẫu nhiên Hộp #${pick}!`, '🎲');
+    });
+
+    document.getElementById('boxCountBtn').addEventListener('click', () => {
+      boxCount = boxCount === 9 ? 6 : 9;
+      localStorage.setItem(STORAGE_KEYS.BOX_COUNT, String(boxCount));
+      openedBoxes.clear();
+      selectedBoxIndex = null;
+      renderBoxes();
+      updateSelectionPreviewBar();
+      showToast(`Đã chuyển sang ${boxCount} hộp quà`, '🎁');
+    });
+
+    function resetRound() {
+      if (isDeviceLocked()) {
+        showToast('Thiết bị đã dùng lượt mở hộp. Nhờ nhân viên mở khóa nếu cần.', '🔒');
+        syncCustomerUI();
+        syncSmashArenaUI();
+        return;
+      }
+      openedBoxes.clear();
+      selectedBoxIndex = null;
+      currentHits = 0;
+      isAnimating = false;
+      closeRewardModal();
+      renderBoxes();
+      syncSmashArenaUI();
+      updateSelectionPreviewBar();
+      showToast('Đã làm mới giao diện hộp!', '🧧');
+    }
+
+    document.getElementById('replayBtn').addEventListener('click', resetRound);
+    document.getElementById('closeModalBtn').addEventListener('click', closeRewardModal);
+
+    document.getElementById('resetRatesBtn').addEventListener('click', () => {
+      prizesConfig = structuredClone(DEFAULT_PRIZES);
+      saveConfig();
+      renderSettingsAndHistory();
+      showToast('Đã khôi phục tỷ lệ mặc định (28/28/28/10/3/3)', '⚙️');
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+      historyLog = [];
+      localStorage.removeItem(STORAGE_KEYS.HISTORY);
+      renderSettingsAndHistory();
+      showToast('Đã xóa toàn bộ lịch sử mở hộp', '🗑️');
+    });
+
+    document.getElementById('exportHistoryBtn').addEventListener('click', () => {
+      if (historyLog.length === 0) {
+        showToast('Chưa có dữ liệu lịch sử để xuất', 'ℹ️');
+        return;
+      const header = ['STT', 'Khach hang', 'Hop', 'Phan thuong', 'Ma doi qua', 'Thoi gian'];
+      const rows = historyLog.map((r, i) => [
+        historyLog.length - i,
+        `"${r.customerName || 'Khách'}"`,
+        `"Hộp #${r.boxIndex}"`,
+        `"${r.label}"`,
+        `"${r.voucherCode || ''}"`,
+        `"${r.timestamp}"`,
+      ]);
+      const csv = '\uFEFF' + [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lich-su-mo-hop-nam-con-de-${Date.now()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file CSV lịch sử', '📥');
+    });
+
+    // Init
+    updateSoundUI();
+    syncCustomerUI();
+    renderBoxes();
+    syncSmashArenaUI();
+    renderSettingsAndHistory();
+  </script>
+</body>
+</html>
